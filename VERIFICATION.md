@@ -49,4 +49,18 @@ With DevTools set to Offline, the intro and first question played from local MP3
 
 Blocking the first question's MP3 left the question readable and showed an audio-unavailable message. Local speech was not observed in this test; its availability remains unverified. The blocking rule and offline setting were removed afterward.
 
-Webpage styling and read-aloud effects remain unverified. Confirm wording and voice redistribution rights with the maintainer before merge.
+At that point, webpage styling and read-aloud effects had not been verified; see the later smoke test below. Confirm wording and voice redistribution rights with the maintainer before merge.
+
+## Page accessibility repair
+
+The popup Text Size and Contrast buttons were static markup with no handlers. The content script read only the initial profile, ignored accessibilityEnabled, and never subscribed to saved changes. Its contrast rule could put white text on a white page; its read-aloud extractor checked detached clones for layout visibility, discarding readable content.
+
+Popup controls now persist bounded scaling and contrast in adaptProfile. The content script replaces its stylesheet on relevant local storage changes, removes it when paused, and cancels speech/removes its control when disabled. Read aloud extracts from live visible blocks without removing page elements. Profile Save preserves the popup scale and additional fields; guided setup still requires Review and Save. Prototype controls are labeled coming soon.
+
+Regression tests use Node VM execution of the actual popup, profile and content scripts with mocked Chrome storage, DOM and speech. They cover popup-to-page updates, boundaries/reversal, legacy profiles, all supported styling flags, toggle removal/restoration, initial storage races, profile scale preservation, explicit questionnaire review/save, read-aloud extraction/cancellation and settings navigation. These are behavioral mocks, not a rendering engine or real browser speech.
+
+Result: `node --test tests/*.test.cjs` passed 19/19 (eight new accessibility regressions and all 11 existing questionnaire/audio tests). Syntax checks passed for the changed popup, profile and content scripts; `git diff --check` passed. No dependencies or permissions were added.
+
+In a macOS Brave smoke test of the unpacked build, Text Size + enlarged example.com from 100% to 115% and persisted after reload; minus returned it to 100%. High contrast changed the page background, pause removed styling, and re-enable reapplied it; Default restored the page. High contrast also produced a dark palette with readable main text and links on the IANA reserved-domains page. With Read content aloud enabled in a temporary profile, the floating control spoke the start of example.com and the IANA title; clicking again stopped speech. The preference was reset afterward.
+
+These are limited smoke tests, not coverage of all sites, layouts, speech, or edge cases. CSS zoom scales the whole layout and contrast replaces background colors and images, which may hide icons. Protected pages, shadow DOM, and subframes remain outside coverage. The separately packed CRX has not been installation-tested; non-store installation may be blocked. Kokoro is not included.

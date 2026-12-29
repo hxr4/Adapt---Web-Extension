@@ -18,6 +18,10 @@ Select **Start guided setup**, answer the fixed questions, and use **Review pref
 
 Simpler pages and voice assistant are stored prototype preferences, not fully implemented features. Ordinary web-page read aloud retains the existing browser speech engine.
 
+The popup Text Size buttons save 100–160% scaling in 15% steps (existing Larger text profiles start at 115%). Scaling uses page zoom so fixed-pixel text grows too; images and layout grow with it. Minus returns to the site's default. Contrast switches between the site's colors and a dark high-contrast palette. The accessibility toggle pauses all Adapt page styling and read aloud without clearing preferences. Saved changes apply to already-loaded content scripts as well as future pages; profile Save preserves the popup scale while Larger text remains selected.
+
+After updating or loading the unpacked extension, reload existing web tabs once so they receive the current content script. Browser-internal pages, extension stores and other protected pages cannot be modified. Shadow DOM and iframe content are not covered. Site-specific layouts and CSS can still limit these adjustments.
+
 ## Offline narration
 
 Guided setup is designed for individually reviewed ElevenLabs recordings, bundled as local MP3 assets. No ElevenLabs API calls are made by the extension. No account, key, backend, microphone permission or additional extension host permission is required for narration. Only a developer-side tool submits the fixed English prompt text to ElevenLabs. Web page content and user answers are not sent by this tool.
@@ -61,6 +65,8 @@ Approval is an explicit human step, not a claim by the generator about audio qua
 ## Verification
 
 See [VERIFICATION.md](VERIFICATION.md) for test results, limitations and the maintainer's pre-merge checklist.
+
+Run all regression tests with `node --test tests/*.test.cjs`. They require no installed dependencies.
 
 ## Credits
 
