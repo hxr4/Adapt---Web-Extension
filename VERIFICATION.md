@@ -37,3 +37,16 @@ Tests: `node --test tests/questionnaire.test.cjs` (11 passed). Tests use mocked 
 - [ ] Confirm no credential or unreviewed recording is tracked.
 
 Leave the pull request as draft until these checks are complete.
+## 2026-12-29 update
+
+The earlier pending audio and browser status above is superseded by this smoke test.
+
+ElevenLabs generated 11 clips with Bella; the clips were reviewed and the verification tool reported 11/11 approved. The questionnaire tests passed 11/11.
+
+In Brave, the unpacked build played the intro. Stop, Replay, Start, Back and Exit worked. All nine questions advanced; mixed answers mapped to review checkboxes. Save Profile persisted the selections across reload. Test selections were restored afterward.
+
+With DevTools set to Offline, the intro and first question played from local MP3s. The Network panel showed the local stylesheet and those MP3s, with no ElevenLabs requests during this exercise.
+
+Blocking the first question's MP3 left the question readable and showed an audio-unavailable message. Local speech was not observed in this test; its availability remains unverified. The blocking rule and offline setting were removed afterward.
+
+Webpage styling and read-aloud effects remain unverified. Confirm wording and voice redistribution rights with the maintainer before merge.
